@@ -4,7 +4,14 @@ Greeting as a Service
 
 ## Getting Started
 
-First, run the development server:
+Set the environment variables in `.env.local`:
+
+| Variable                        | Purpose                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `SECRET_PASSPHRASE`             | Encrypts greeting links. Required. Generate with `openssl rand -base64 32`. Changing it breaks every link already shared. |
+| `NEXT_PUBLIC_PROJECTS_LIST_URL` | JSON list shown in the app menu. Its origin is added to the Content Security Policy at build time.                        |
+
+Then run the development server:
 
 ```bash
 pnpm dev
@@ -13,6 +20,18 @@ pnpm dev
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `src/pages/index.tsx`. The page auto-updates as you edit the file.
+
+## Greeting links
+
+`POST /api/encrypt` validates the form and returns one AES-256-GCM token holding the occasion, name, message and sender. The link is `/greetings?g=<token>`. A missing, altered or truncated token returns 404.
+
+## Checks
+
+```bash
+pnpm biome:check
+pnpm type:check
+pnpm test
+```
 
 ## References
 

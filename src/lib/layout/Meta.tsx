@@ -5,30 +5,41 @@ export type MetaProps = {
   description?: string;
   ogImage?: string;
   ogImageAlt?: string;
-  canonical?: string;
+  /** Omit on greeting pages: scrapers that follow og:url would preview another page. */
+  path?: string;
 };
 
 const SITE_URL = 'https://gaas.sznm.dev';
 const DEFAULT_TITLE = 'GaaS';
 const DEFAULT_DESCRIPTION = 'Greetings as a Service';
-const DEFAULT_OG_IMAGE =
-  'https://og.sznm.dev/api/generate?heading=GaaS&text=Greetings%20as%20a%20Service%20|%20https://gaas.sznm.dev&template=color&center=true';
 const DEFAULT_OG_IMAGE_ALT = 'gaas.sznm.dev og-image';
+
+export const getOgImageUrl = (
+  heading: string,
+  text = `${DEFAULT_DESCRIPTION} | ${SITE_URL}`,
+) =>
+  `https://og.sznm.dev/api/generate?${new URLSearchParams({
+    heading,
+    text,
+    template: 'color',
+    center: 'true',
+  })}`;
 
 const Meta = ({
   title,
   description = DEFAULT_DESCRIPTION,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage = getOgImageUrl(DEFAULT_TITLE),
   ogImageAlt = DEFAULT_OG_IMAGE_ALT,
-  canonical = SITE_URL,
+  path,
 }: MetaProps) => {
   const fullTitle = title ? `${title} | Greetings as a Service` : DEFAULT_TITLE;
+  const canonical = path && `${SITE_URL}${path}`;
   return (
     <Head>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={canonical} />
-      <meta property="og:url" content={canonical} />
+      {canonical && <link rel="canonical" href={canonical} />}
+      {canonical && <meta property="og:url" content={canonical} />}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />

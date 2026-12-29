@@ -2,7 +2,6 @@ import { Box, Grid } from '@chakra-ui/react';
 
 import Footer from './Footer';
 import Header from './Header';
-import Meta from './Meta';
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -11,7 +10,6 @@ type LayoutProps = {
 const Layout = ({ children }: LayoutProps) => {
   return (
     <Box transition="0.5s ease-out">
-      <Meta />
       <Grid
         alignItems="center"
         padding="8"

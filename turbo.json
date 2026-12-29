@@ -12,6 +12,10 @@
     },
     "type:check": {
       "outputs": ["*.tsbuildinfo"]
+    },
+    "test": {
+      "outputs": [],
+      "inputs": ["src/**"]
     }
   }
 }

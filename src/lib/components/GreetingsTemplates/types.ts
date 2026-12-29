@@ -2,8 +2,10 @@ export const occasions = ['new-year', 'chinese-new-year', 'christmas'] as const;
 
 export type OccasionsKeyType = (typeof occasions)[number];
 
+export const isOccasion = (value: unknown): value is OccasionsKeyType =>
+  occasions.includes(value as OccasionsKeyType);
+
 export type OccasionTemplateType = {
-  type: OccasionsKeyType;
   title: string;
   imageSrc: Array<string>;
   subTitle?: string;
@@ -22,9 +24,9 @@ export const occasionsText: Array<string> = occasions.map(
 );
 
 export type GreetingsTemplateProps = {
-  occasion?: OccasionsKeyType;
-  name?: string | null;
-  message?: string | null;
-  from?: string | null;
-  imageSrc?: string;
+  occasion: OccasionsKeyType;
+  name: string | null;
+  message: string | null;
+  from: string | null;
+  imageSrc: string;
 };
