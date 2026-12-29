@@ -1,16 +1,10 @@
 import { isOccasion } from 'lib/components/GreetingsTemplates/types';
-import { decryptLegacyText } from 'lib/utils/decryptLegacyText';
 import { getQueryText } from 'lib/utils/getQueryText';
 import { getTemplateImage } from 'lib/utils/getTemplateImage';
 import { openGreeting } from 'lib/utils/greetingToken';
 import type { GetServerSideProps } from 'next';
 
 import type { EncryptedGreetingPageProps } from './types';
-
-const readLegacyField = (value: string | Array<string> | undefined) => {
-  const text = getQueryText(value);
-  return text && decryptLegacyText(text);
-};
 
 export const getServerSideProps: GetServerSideProps<
   EncryptedGreetingPageProps
@@ -22,14 +16,8 @@ export const getServerSideProps: GetServerSideProps<
     return { notFound: true };
   }
 
-  const greeting =
-    query.g === undefined
-      ? {
-          name: readLegacyField(query.name),
-          message: readLegacyField(query.message),
-          from: readLegacyField(query.from),
-        }
-      : openGreeting(getQueryText(query.g) ?? '');
+  const token = getQueryText(query.g);
+  const greeting = token && openGreeting(token);
 
   if (!greeting) {
     return { notFound: true };
