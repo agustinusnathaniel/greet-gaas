@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { openGreeting, sealGreeting } from './greetingToken.ts';
+import { type Greeting, openGreeting, sealGreeting } from './greetingToken.ts';
 
 process.env.SECRET_PASSPHRASE = 'test-secret';
 
-const greeting = {
+const greeting: Greeting = {
+  occasion: 'new-year',
   name: 'Zoë & Søren',
   message: '新年快乐 🎄 100% + more/again?',
   from: null,

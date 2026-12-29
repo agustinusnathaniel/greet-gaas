@@ -23,7 +23,7 @@ You can start editing the page by modifying `src/pages/index.tsx`. The page auto
 
 ## Greeting links
 
-`POST /api/encrypt` validates the form and returns one AES-256-GCM token holding the name, message and sender. The link is `/greetings/<occasion>?g=<token>`. Any other query, including the older `?name=&message=&from=` format, returns 404.
+`POST /api/encrypt` validates the form and returns one AES-256-GCM token holding the occasion, name, message and sender. The link is `/greetings?g=<token>`. A missing, altered or truncated token returns 404.
 
 ## Checks
 

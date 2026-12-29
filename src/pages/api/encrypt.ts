@@ -19,10 +19,11 @@ const encrypt = (req: NextApiRequest, res: NextApiResponse) => {
     return;
   }
 
-  const { name, customMessage, from } = result.data;
+  const { occasion, name, customMessage, from } = result.data;
   res.setHeader('Cache-Control', 'no-store');
   res.status(200).json({
     token: sealGreeting({
+      occasion,
       name,
       message: customMessage || null,
       from: from || null,

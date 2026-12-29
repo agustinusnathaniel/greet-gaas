@@ -2,7 +2,6 @@ import {
   type GreetingsTemplateProps,
   isOccasion,
 } from 'lib/components/GreetingsTemplates/types';
-import { getQueryText } from 'lib/utils/getQueryText';
 import { getTemplateImage } from 'lib/utils/getTemplateImage';
 import { openGreeting } from 'lib/utils/greetingToken';
 import type { GetServerSideProps } from 'next';
@@ -10,21 +9,15 @@ import type { GetServerSideProps } from 'next';
 export const getServerSideProps: GetServerSideProps<
   GreetingsTemplateProps
   // biome-ignore lint/suspicious/useAwait: gssp
-> = async ({ query, params }) => {
-  const occasion = params?.occasion;
+> = async ({ query }) => {
+  const greeting = typeof query.g === 'string' ? openGreeting(query.g) : null;
 
-  if (!isOccasion(occasion)) {
-    return { notFound: true };
-  }
-
-  const token = getQueryText(query.g);
-  const greeting = token && openGreeting(token);
-
-  if (!greeting) {
+  // A link can outlive the occasion it was made for.
+  if (!(greeting && isOccasion(greeting.occasion))) {
     return { notFound: true };
   }
 
   return {
-    props: { ...greeting, occasion, imageSrc: getTemplateImage(occasion) },
+    props: { ...greeting, imageSrc: getTemplateImage(greeting.occasion) },
   };
 };
