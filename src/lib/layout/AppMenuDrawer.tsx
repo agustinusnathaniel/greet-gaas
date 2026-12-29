@@ -35,7 +35,11 @@ const fetchApps = async (): Promise<Array<AppsType>> => {
   if (!res.ok) {
     throw new Error(`Projects list responded with ${res.status}`);
   }
-  return res.json();
+  const apps = await res.json();
+  if (!Array.isArray(apps)) {
+    throw new Error('Projects list is not an array');
+  }
+  return apps;
 };
 
 const AppMenuDrawer = ({ open, onClose }: AppMenuDrawerProps) => {
