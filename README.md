@@ -31,7 +31,11 @@ You can start editing the page by modifying `src/lib/pages/home/index.tsx`. The 
 pnpm biome:check
 pnpm type:check
 pnpm test
+pnpm test:e2e      # Chromium
+pnpm test:e2e:all  # also Firefox and WebKit (Safari)
 ```
+
+The end-to-end tests in `tests/` use [e2e](https://e2e.com). They build the app, serve it on port 4173 with their own secret, and stop it afterwards. A failed run leaves screenshots and traces in `.e2e/`.
 
 ## References
 

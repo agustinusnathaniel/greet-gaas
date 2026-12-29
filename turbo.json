@@ -8,7 +8,7 @@
     },
     "biome:check": {
       "outputs": [],
-      "inputs": ["biome.json", "src/**"]
+      "inputs": ["biome.json", "*.config.ts", "src/**", "tests/**"]
     },
     "type:check": {
       "outputs": ["*.tsbuildinfo"]

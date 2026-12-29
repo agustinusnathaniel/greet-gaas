@@ -1,0 +1,117 @@
+import { expect } from 'e2e';
+
+import { describe, test } from './support/test';
+
+const GREETING_URL = /\/greetings\?g=[\w-]+$/;
+const NAME = 'who do you want to sent it for?';
+const MESSAGE = 'any custom message?';
+const FROM = 'wanna include your name as a sender?';
+
+describe('creating a greeting', () => {
+  test('starts from the home page', async ({ app, browser, screen }) => {
+    await app.open('/');
+
+    await screen.getByRole('link', 'Create One').tap();
+
+    await expect(browser).toHaveURL('/create');
+    await expect(
+      screen.getByRole('heading', 'Create a Greeting'),
+    ).toBeVisible();
+  });
+
+  test('gives a link that opens what was typed', async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await app.open('/create');
+    await screen.getByRole('combobox').tap();
+    await screen.getByRole('option', 'christmas').tap();
+    await screen.getByPlaceholder(NAME).fill('Zoë');
+    await screen.getByPlaceholder(MESSAGE).fill('Joy & luck 🎄 新年');
+    await screen.getByPlaceholder(FROM).fill('Bo');
+    await screen.getByRole('button', 'Generate!').tap();
+
+    await browser.waitForPopup(() =>
+      screen.getByRole('button', 'Preview').tap(),
+    );
+
+    await expect(browser).toHaveURL(GREETING_URL);
+    await expect(screen.getByRole('main')).toContainText('Hello Zoë,');
+    await expect(screen.getByRole('heading', 'Merry Christmas!')).toBeVisible();
+    await expect(screen.getByText('Joy & luck 🎄 新年')).toBeVisible();
+    await expect(screen.getByText('Bo')).toBeVisible();
+  });
+
+  test('copies the full link', async ({ app, browser, screen }) => {
+    // Headless browsers disagree on clipboard permission, so record the write.
+    await browser.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: (text: string) => {
+            document.documentElement.dataset.copied = text;
+            return Promise.resolve();
+          },
+        },
+      });
+    });
+    await app.open('/create');
+    await screen.getByRole('combobox').tap();
+    await screen.getByRole('option', 'christmas').tap();
+    await screen.getByPlaceholder(NAME).fill('Ana');
+    await screen.getByRole('button', 'Generate!').tap();
+
+    await screen.getByRole('button', 'Copy Link').tap();
+
+    await expect(
+      screen.getByText('Link Copied! Now you just have to share it!'),
+    ).toBeVisible();
+    await expect
+      .poll(() =>
+        browser.evaluate(() => {
+          const { copied = '' } = document.documentElement.dataset;
+          return copied.startsWith(`${location.origin}/greetings?g=`);
+        }),
+      )
+      .toBe(true);
+  });
+
+  test('asks for an occasion and a name', async ({ app, screen }) => {
+    await app.open('/create');
+
+    await screen.getByRole('button', 'Generate!').tap();
+
+    await expect(screen.getByText('Please select occasion')).toBeVisible();
+    await expect(screen.getByText('Name must be filled')).toBeVisible();
+  });
+
+  test('says when a name is too long', async ({ app, screen }) => {
+    await app.open('/create');
+
+    await screen.getByPlaceholder(NAME).fill('a'.repeat(101));
+
+    await expect(
+      screen.getByText('Name must be 100 characters or fewer'),
+    ).toBeVisible();
+  });
+
+  test('keeps what was typed when the request fails', async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await browser.route('**/api/encrypt', (route) => route.abort());
+    await app.open('/create');
+    await screen.getByRole('combobox').tap();
+    await screen.getByRole('option', 'christmas').tap();
+    await screen.getByPlaceholder(NAME).fill('Ana');
+
+    await screen.getByRole('button', 'Generate!').tap();
+
+    await expect(
+      screen.getByText('Failed to generate greeting link. Please try again.'),
+    ).toBeVisible();
+    await expect(screen.getByRole('dialog')).toBeHidden();
+    await expect(screen.getByPlaceholder(NAME)).toHaveValue('Ana');
+  });
+});

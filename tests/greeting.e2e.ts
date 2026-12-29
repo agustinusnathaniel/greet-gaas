@@ -1,0 +1,94 @@
+import { expect } from 'e2e';
+
+import { describe, test } from './support/test';
+
+describe('opening a greeting', () => {
+  test.each([
+    { occasion: 'new-year', title: 'Happy New Year!' },
+    { occasion: 'chinese-new-year', title: 'Happy Chinese New Year!' },
+    { occasion: 'christmas', title: 'Merry Christmas!' },
+  ])(
+    'shows $title with an illustration',
+    async ({ occasion, title }, { app, browser, createLink, screen }) => {
+      await app.open(await createLink({ occasion, name: 'Ana' }));
+
+      await expect(screen.getByRole('heading', title)).toBeVisible();
+      await expect
+        .poll(() =>
+          browser.evaluate(() => {
+            const image = document.querySelector<HTMLImageElement>('main img');
+            return Boolean(image?.complete && image.naturalWidth > 0);
+          }),
+        )
+        .toBe(true);
+    },
+  );
+
+  test('shows typed markup as plain text', async ({
+    app,
+    createLink,
+    screen,
+  }) => {
+    const customMessage = '<b>bold</b> &amp; <script>alert(1)</script>';
+
+    await app.open(
+      await createLink({ occasion: 'christmas', name: 'Ana', customMessage }),
+    );
+
+    await expect(screen.getByText(customMessage)).toBeVisible();
+  });
+
+  test('gives chat apps a preview and keeps search engines out', async ({
+    createLink,
+    request,
+  }) => {
+    const link = await createLink({ occasion: 'christmas', name: 'Ana' });
+
+    const response = await request.get(link);
+    const html = await response.text();
+    const head = html.slice(0, html.indexOf('</head>'));
+
+    expect(head).toContain(
+      '<meta property="og:title" content="Hello Ana, Merry Christmas! | Greetings as a Service"/>',
+    );
+    expect(head).toContain('<meta property="og:image"');
+    expect(response.headers['x-robots-tag']).toContain('noindex');
+  });
+});
+
+describe('a link that is not valid', () => {
+  test('is not found when a character changed', async ({
+    createLink,
+    request,
+  }) => {
+    const link = await createLink({ occasion: 'christmas', name: 'Ana' });
+    const middle = Math.floor(link.length / 2);
+    const swapped = link[middle] === 'A' ? 'B' : 'A';
+
+    const response = await request.get(
+      link.slice(0, middle) + swapped + link.slice(middle + 1),
+    );
+
+    expect(response.status).toBe(404);
+  });
+
+  test('is not found when it was cut short', async ({
+    createLink,
+    request,
+  }) => {
+    const link = await createLink({ occasion: 'christmas', name: 'Ana' });
+
+    const response = await request.get(link.slice(0, -4));
+
+    expect(response.status).toBe(404);
+  });
+
+  test('leads back to the home page', async ({ app, browser, screen }) => {
+    await app.open('/greetings');
+
+    await screen.getByRole('link', "Let's Head Back").tap();
+
+    await expect(browser).toHaveURL('/');
+    await expect(screen.getByRole('link', 'Create One')).toBeVisible();
+  });
+});
