@@ -68,6 +68,19 @@ describe('the app menu', () => {
     ]);
   });
 
+  test('says when there are no other apps', async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await browser.route(PROJECTS, (route) => route.fulfill({ json: [] }));
+    await app.open('/');
+
+    await screen.getByRole('button', 'app-menu').tap();
+
+    await expect(screen.getByText('No other apps yet.')).toBeVisible();
+  });
+
   test('says when the list cannot load', async ({ app, browser, screen }) => {
     await browser.route(PROJECTS, (route) => route.abort());
     await app.open('/');

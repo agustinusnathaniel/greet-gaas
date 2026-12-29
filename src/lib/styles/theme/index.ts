@@ -16,6 +16,7 @@ import {
   semanticTokens,
   skeletonRecipe,
   spinnerRecipe,
+  textareaRecipe,
   textStyles,
   toastSlotRecipe,
   tokens,
@@ -52,6 +53,7 @@ export const system = createSystem(
         link: linkRecipe,
         skeleton: skeletonRecipe,
         spinner: spinnerRecipe,
+        textarea: textareaRecipe,
       },
       slotRecipes: {
         dialog: dialogSlotRecipe,
@@ -63,9 +65,11 @@ export const system = createSystem(
     },
   },
   {
-    // Chakra ignores the reduced motion setting. Overlays keep their fade and
-    // stop moving. Important, because recipe styles come later than global ones.
     globalCss: {
+      // Pulling down to refresh would clear a half-filled form.
+      'html:has(form), html:has(form) body': { overscrollBehaviorY: 'none' },
+      // Chakra ignores the reduced motion setting. Overlays keep their fade and
+      // stop moving. Important, because recipe styles come later than these.
       '[data-part=content][data-state=open]': {
         _motionReduce: { animationName: 'fade-in !important' },
       },
@@ -98,6 +102,7 @@ export const system = createSystem(
           },
         },
         input: { base: { borderRadius: 24 } },
+        textarea: { base: { borderRadius: 24 } },
       },
     },
   },

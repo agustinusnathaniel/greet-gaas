@@ -60,6 +60,27 @@ describe('opening a greeting', () => {
     );
   });
 
+  test('shows the name and message exactly as typed', async ({
+    app,
+    browser,
+    createLink,
+  }) => {
+    await app.open(
+      await createLink({
+        occasion: 'christmas',
+        name: 'dana de la Cruz',
+        customMessage: 'Dear Dana,\n\nSee you soon!',
+      }),
+    );
+
+    const card = await browser.evaluate(
+      // biome-ignore lint/performance/useDomNodeTextContent: only innerText shows what the styles do to the text
+      () => document.querySelector('main')?.innerText ?? '',
+    );
+    expect(card).toContain('Hello dana de la Cruz,');
+    expect(card).toContain('Dear Dana,\n\nSee you soon!');
+  });
+
   test('shows typed markup as plain text', async ({
     app,
     createLink,

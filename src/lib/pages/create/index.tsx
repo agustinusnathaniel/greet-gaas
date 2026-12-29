@@ -10,6 +10,7 @@ import {
   Link,
   Select,
   Text,
+  Textarea,
   useDisclosure,
 } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -156,12 +157,17 @@ const Create = () => {
           placeholder="who do you want to send it to?"
         />
 
-        <ControlledInput
-          {...register('customMessage')}
+        <FormControlWrapper
           label="Custom Message"
-          placeholder="any custom message?"
           errorText={errors.customMessage?.message}
-        />
+        >
+          <Textarea
+            {...register('customMessage')}
+            size="lg"
+            rows={3}
+            placeholder="any custom message?"
+          />
+        </FormControlWrapper>
 
         <ControlledInput
           {...register('from')}
