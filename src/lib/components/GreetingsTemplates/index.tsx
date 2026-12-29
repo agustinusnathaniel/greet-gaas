@@ -61,6 +61,17 @@ const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
   );
 };
 
+/** The card arrives line by line. People open it once, so it can take a moment. */
+const entrance = {
+  '& > *': {
+    animation: 'rise 400ms cubic-bezier(0.23, 1, 0.32, 1) backwards',
+    _motionReduce: { animationName: 'fade-in' },
+  },
+  '& > :nth-child(2)': { animationDelay: '60ms' },
+  '& > :nth-child(3)': { animationDelay: '140ms' },
+  '& > :nth-child(4)': { animationDelay: '200ms' },
+};
+
 const GreetingsTemplate = ({
   occasion,
   name,
@@ -72,11 +83,11 @@ const GreetingsTemplate = ({
   const isIndonesian = language === 'id';
 
   return (
-    <Grid lang={language} textAlign="center" gap={2}>
+    <Grid lang={language} textAlign="center" gap={2} css={entrance}>
       {name && (
         <Text fontSize="lg">
           {isIndonesian ? 'Halo' : 'Hello'}{' '}
-          <Text as="span" textTransform="capitalize">
+          <Text as="span" textTransform="capitalize" overflowWrap="anywhere">
             {name}
           </Text>
           ,
@@ -85,12 +96,16 @@ const GreetingsTemplate = ({
 
       <OccasionWrapper occasion={occasion} imageSrc={imageSrc} />
 
-      {message && <Text fontSize="sm">{message}</Text>}
+      {message && (
+        <Text fontSize="sm" overflowWrap="anywhere">
+          {message}
+        </Text>
+      )}
 
       {from && (
         <Box marginTop={4}>
           <Text fontSize="xs">{isIndonesian ? 'dari:' : 'from:'}</Text>
-          <Text>{from}</Text>
+          <Text overflowWrap="anywhere">{from}</Text>
         </Box>
       )}
     </Grid>

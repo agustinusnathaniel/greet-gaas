@@ -31,10 +31,7 @@ const Page404 = () => {
 
         <Box textAlign="center" marginTop={4}>
           <Text>It&apos;s Okay!</Text>
-          <Button
-            asChild
-            backgroundColor={{ _light: 'gray.300', _dark: 'teal.500' }}
-          >
+          <Button asChild>
             <Link href="/">Let&apos;s Head Back</Link>
           </Button>
         </Box>

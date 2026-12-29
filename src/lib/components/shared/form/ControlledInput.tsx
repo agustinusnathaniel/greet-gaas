@@ -35,8 +35,10 @@ const ControlledInput = React.forwardRef(
         disabled={disabled}
         isLoaded={isLoaded}
       >
+        {/* Below 16px, iOS zooms the page when the field gets focus. */}
         <Input
           ref={ref}
+          size="lg"
           {...inputProps}
           required={required ?? isRequired}
           disabled={disabled}

@@ -1,6 +1,6 @@
 import { expect } from 'e2e';
 
-import { describe, test } from './support/test';
+import { describe, phone, test } from './support/test';
 
 describe('opening a greeting', () => {
   test.each([
@@ -72,6 +72,31 @@ describe('opening a greeting', () => {
     );
 
     await expect(screen.getByText(customMessage)).toBeVisible();
+  });
+
+  test('fits a phone with the longest unbroken name and a long address', async ({
+    app,
+    browser,
+    createLink,
+  }) => {
+    await browser.setViewport(phone);
+
+    await app.open(
+      await createLink({
+        occasion: 'christmas',
+        name: 'W'.repeat(100),
+        customMessage: `https://example.com/${'photos-from-home/'.repeat(8)}`,
+        from: 'W'.repeat(100),
+      }),
+    );
+
+    await expect
+      .poll(() =>
+        browser.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      )
+      .toBeLessThanOrEqual(0);
   });
 
   test('gives chat apps a preview and keeps search engines out', async ({
