@@ -22,9 +22,10 @@ describe('creating a greeting', () => {
   test('gives a link that opens what was typed', async ({
     browser,
     chooseOccasion,
+    openCreate,
     screen,
   }) => {
-    await app.open('/create');
+    await openCreate();
     await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Zoë');
     await screen.getByPlaceholder(MESSAGE).fill('Joy & luck 🎄 新年');
@@ -56,9 +57,9 @@ describe('creating a greeting', () => {
   });
 
   test('copies the full link', async ({
-    app,
     browser,
     chooseOccasion,
+    openCreate,
     screen,
   }) => {
     // Headless browsers disagree on clipboard permission, so record the write.
@@ -72,7 +73,7 @@ describe('creating a greeting', () => {
         },
       });
     });
-    await app.open('/create');
+    await openCreate();
     await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Ana');
     await screen.getByRole('button', 'Generate!').tap();
@@ -93,9 +94,9 @@ describe('creating a greeting', () => {
   });
 
   test('sends one request when Enter is pressed twice', async ({
-    app,
     browser,
     chooseOccasion,
+    openCreate,
     screen,
   }) => {
     let requests = 0;
@@ -105,7 +106,7 @@ describe('creating a greeting', () => {
       await bothPressed.promise;
       await route.continue();
     });
-    await app.open('/create');
+    await openCreate();
     await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Ana');
 
@@ -118,13 +119,13 @@ describe('creating a greeting', () => {
   });
 
   test('keeps every dialog button in reach on a phone held sideways', async ({
-    app,
     browser,
     chooseOccasion,
+    openCreate,
     screen,
   }) => {
     await browser.setViewport({ width: phone.height, height: phone.width });
-    await app.open('/create');
+    await openCreate();
     await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Ana');
     await screen.getByRole('button', 'Generate!').tap();
@@ -142,8 +143,8 @@ describe('creating a greeting', () => {
     });
   });
 
-  test('asks for an occasion and a name', async ({ app, screen }) => {
-    await app.open('/create');
+  test('asks for an occasion and a name', async ({ openCreate, screen }) => {
+    await openCreate();
 
     await screen.getByRole('button', 'Generate!').tap();
 
@@ -164,10 +165,11 @@ describe('creating a greeting', () => {
   test('keeps what was typed when the request fails', async ({
     browser,
     chooseOccasion,
+    openCreate,
     screen,
   }) => {
     await browser.route('**/api/encrypt', (route) => route.abort());
-    await app.open('/create');
+    await openCreate();
     await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Ana');
 
