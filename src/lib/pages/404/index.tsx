@@ -6,13 +6,10 @@ import {
   Image,
   Text,
 } from '@chakra-ui/react';
-import { useColorMode } from 'lib/components/ui/color-mode';
 import Meta from 'lib/layout/Meta';
 import Link from 'next/link';
 
 const Page404 = () => {
-  const { colorMode } = useColorMode();
-
   return (
     <>
       <Meta title="Page not Found" />
@@ -38,7 +35,7 @@ const Page404 = () => {
           <Text>It&apos;s Okay!</Text>
           <Button
             asChild
-            backgroundColor={colorMode === 'light' ? 'gray.300' : 'teal.500'}
+            backgroundColor={{ _light: 'gray.300', _dark: 'teal.500' }}
           >
             <Link href="/">Let&apos;s Head Back</Link>
           </Button>

@@ -1,6 +1,5 @@
 import { ChakraProvider } from '@chakra-ui/react';
 import { ColorModeProvider } from 'lib/components/ui/color-mode';
-import { Toaster } from 'lib/components/ui/toaster';
 import Layout from 'lib/layout';
 import { system } from 'lib/styles/theme';
 import type { AppProps } from 'next/app';
@@ -21,7 +20,6 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <Layout>
           <Component {...pageProps} />
         </Layout>
-        <Toaster />
       </ColorModeProvider>
     </ChakraProvider>
   );

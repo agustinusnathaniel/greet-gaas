@@ -1,7 +1,6 @@
+import { APP_NAME } from 'lib/constants/app';
 import type { DocumentContext } from 'next/document';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
-
-export const APP_NAME = 'Greetings as a Service (GaaS)';
 
 class MyDocument extends Document {
   static async getInitialProps(ctx: DocumentContext) {
@@ -11,17 +10,8 @@ class MyDocument extends Document {
 
   render() {
     return (
-      <Html>
+      <Html lang="en" suppressHydrationWarning>
         <Head>
-          <link
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
-            rel="stylesheet"
-          />
-          <link
-            href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap"
-            rel="stylesheet"
-          />
-
           <meta name="application-name" content={APP_NAME} />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta
