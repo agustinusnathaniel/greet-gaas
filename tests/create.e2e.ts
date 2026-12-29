@@ -1,9 +1,9 @@
 import { expect } from 'e2e';
 
-import { describe, test } from './support/test';
+import { describe, phone, test } from './support/test';
 
 const GREETING_URL = /\/greetings\?g=[\w-]+$/;
-const NAME = 'who do you want to sent it for?';
+const NAME = 'who do you want to send it to?';
 const MESSAGE = 'any custom message?';
 const FROM = 'wanna include your name as a sender?';
 
@@ -22,11 +22,11 @@ describe('creating a greeting', () => {
   test('gives a link that opens what was typed', async ({
     app,
     browser,
+    chooseOccasion,
     screen,
   }) => {
     await app.open('/create');
-    await screen.getByRole('combobox').tap();
-    await screen.getByRole('option', 'Christmas').tap();
+    await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Zoë');
     await screen.getByPlaceholder(MESSAGE).fill('Joy & luck 🎄 新年');
     await screen.getByPlaceholder(FROM).fill('Bo');
@@ -56,7 +56,12 @@ describe('creating a greeting', () => {
     ).toHaveCount(11);
   });
 
-  test('copies the full link', async ({ app, browser, screen }) => {
+  test('copies the full link', async ({
+    app,
+    browser,
+    chooseOccasion,
+    screen,
+  }) => {
     // Headless browsers disagree on clipboard permission, so record the write.
     await browser.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', {
@@ -69,8 +74,7 @@ describe('creating a greeting', () => {
       });
     });
     await app.open('/create');
-    await screen.getByRole('combobox').tap();
-    await screen.getByRole('option', 'Christmas').tap();
+    await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Ana');
     await screen.getByRole('button', 'Generate!').tap();
 
@@ -87,6 +91,56 @@ describe('creating a greeting', () => {
         }),
       )
       .toBe(true);
+  });
+
+  test('sends one request when Enter is pressed twice', async ({
+    app,
+    browser,
+    chooseOccasion,
+    screen,
+  }) => {
+    let requests = 0;
+    const bothPressed = Promise.withResolvers<void>();
+    await browser.route('**/api/encrypt', async (route) => {
+      requests += 1;
+      await bothPressed.promise;
+      await route.continue();
+    });
+    await app.open('/create');
+    await chooseOccasion('Christmas');
+    await screen.getByPlaceholder(NAME).fill('Ana');
+
+    await browser.keyboard.press('Enter');
+    await browser.keyboard.press('Enter');
+    bothPressed.resolve();
+
+    await screen.getByRole('button', 'Copy Link').waitFor();
+    expect(requests).toBe(1);
+  });
+
+  test('keeps every dialog button in reach on a phone held sideways', async ({
+    app,
+    browser,
+    chooseOccasion,
+    screen,
+  }) => {
+    await browser.setViewport({ width: phone.height, height: phone.width });
+    await app.open('/create');
+    await chooseOccasion('Christmas');
+    await screen.getByPlaceholder(NAME).fill('Ana');
+    await screen.getByRole('button', 'Generate!').tap();
+
+    const dialog = screen.getByRole('dialog');
+
+    await expect(dialog.getByRole('button', 'Copy Link')).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(dialog.getByRole('button', 'Back')).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(dialog.getByRole('button').first()).toBeInViewport({
+      ratio: 1,
+    });
   });
 
   test('asks for an occasion and a name', async ({ app, screen }) => {
@@ -111,12 +165,12 @@ describe('creating a greeting', () => {
   test('keeps what was typed when the request fails', async ({
     app,
     browser,
+    chooseOccasion,
     screen,
   }) => {
     await browser.route('**/api/encrypt', (route) => route.abort());
     await app.open('/create');
-    await screen.getByRole('combobox').tap();
-    await screen.getByRole('option', 'Christmas').tap();
+    await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Ana');
 
     await screen.getByRole('button', 'Generate!').tap();

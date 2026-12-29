@@ -63,9 +63,23 @@ export const system = createSystem(
     },
   },
   {
+    // Chakra ignores the reduced motion setting. Overlays keep their fade and
+    // stop moving. Important, because recipe styles come later than global ones.
+    globalCss: {
+      '[data-part=content][data-state=open]': {
+        _motionReduce: { animationName: 'fade-in !important' },
+      },
+      '[data-part=content][data-state=closed]': {
+        _motionReduce: { animationName: 'fade-out !important' },
+      },
+      '[data-scope=toast][data-part=root]': {
+        _motionReduce: { transitionProperty: 'opacity !important' },
+      },
+    },
     theme: {
       keyframes: {
         float: { to: { transform: 'translateY(20px)' } },
+        rise: { from: { opacity: '0', transform: 'translateY(8px)' } },
       },
       tokens: {
         fonts: {
@@ -74,7 +88,15 @@ export const system = createSystem(
         },
       },
       recipes: {
-        button: { base: { borderRadius: 24 } },
+        button: {
+          base: {
+            borderRadius: 24,
+            _active: {
+              transform: 'scale(0.97)',
+              _motionReduce: { transform: 'none' },
+            },
+          },
+        },
         input: { base: { borderRadius: 24 } },
       },
     },

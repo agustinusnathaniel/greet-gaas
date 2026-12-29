@@ -9,7 +9,6 @@ import {
   Image,
   Link,
   Select,
-  Spinner,
   Text,
   useDisclosure,
 } from '@chakra-ui/react';
@@ -56,19 +55,18 @@ const Create = () => {
 
   const generateLink = async (values: CreateFormType) => {
     setLoading(true);
-    onOpen();
     try {
       const { token } = await api
         .post('/api/encrypt', { json: values })
         .json<{ token: string }>();
       setGeneratedUrl(`/greetings?g=${token}`);
+      onOpen();
     } catch {
       toaster.create({
         description: 'Failed to generate greeting link. Please try again.',
         type: 'error',
         closable: true,
       });
-      onClose();
     } finally {
       setLoading(false);
     }
@@ -155,7 +153,7 @@ const Create = () => {
           errorText={errors.name?.message}
           isRequired
           label="Name"
-          placeholder="who do you want to sent it for?"
+          placeholder="who do you want to send it to?"
         />
 
         <ControlledInput
@@ -180,40 +178,40 @@ const Create = () => {
           open={open}
           onClose={onClose}
           size="xs"
-          header={loading ? 'Please Wait...' : 'Nice!'}
+          header="Nice!"
           body={
-            loading ? (
-              <Spinner size="lg" />
-            ) : (
-              <Grid gap={4}>
-                <Box textAlign="center">
-                  <Image
-                    src="/Online friends-pana.svg"
-                    alt="illustration"
-                    height={120}
-                    marginX="auto"
-                  />
-                  <Link
-                    fontSize="xs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://storyset.com/"
-                  >
-                    Illustration by Freepik Storyset
-                  </Link>
-                </Box>
+            <Grid gap={4}>
+              {/* A phone held sideways has no room for it above the buttons. */}
+              <Box
+                textAlign="center"
+                css={{ '@media (max-height: 520px)': { display: 'none' } }}
+              >
+                <Image
+                  src="/Online friends-pana.svg"
+                  alt="illustration"
+                  height={120}
+                  marginX="auto"
+                />
+                <Link
+                  fontSize="xs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://storyset.com/"
+                >
+                  Illustration by Freepik Storyset
+                </Link>
+              </Box>
 
-                <Text>Here is the greeting page generated:</Text>
+              <Text>Here is the greeting page generated:</Text>
 
-                <Button onClick={handleCopyLink} colorPalette="teal">
-                  Copy Link
-                </Button>
+              <Button onClick={handleCopyLink} colorPalette="teal">
+                Copy Link
+              </Button>
 
-                <Button onClick={handleRoutePreview} colorPalette="yellow">
-                  Preview
-                </Button>
-              </Grid>
-            )
+              <Button onClick={handleRoutePreview} colorPalette="yellow">
+                Preview
+              </Button>
+            </Grid>
           }
           footer={
             <Button onClick={onClose} variant="subtle" colorPalette="gray">
