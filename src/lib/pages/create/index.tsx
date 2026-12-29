@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Box,
   Button,
@@ -21,7 +23,6 @@ import ControlledInput from 'lib/components/shared/form/ControlledInput';
 import FormControlWrapper from 'lib/components/shared/form/FormControlWrapper';
 import ModalWrapper from 'lib/components/shared/ModalWrapper';
 import { Toaster, toaster } from 'lib/components/ui/toaster';
-import Meta from 'lib/layout/Meta';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
@@ -104,7 +105,6 @@ const Create = () => {
   return (
     <Grid asChild gap={6}>
       <form noValidate onSubmit={handleSubmit(generateLink)}>
-        <Meta title="Create a Greeting" path="/create" />
         <Heading letterSpacing={1} size="3xl">
           Create a Greeting
         </Heading>

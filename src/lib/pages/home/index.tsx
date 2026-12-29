@@ -5,13 +5,11 @@ import {
   Heading,
   Image,
 } from '@chakra-ui/react';
-import Meta from 'lib/layout/Meta';
 import Link from 'next/link';
 
 const Home = () => {
   return (
     <Grid gap={8} marginY={[8, 16]} w="full" textAlign="center">
-      <Meta path="/" />
       <Grid
         templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }}
         alignItems="center"

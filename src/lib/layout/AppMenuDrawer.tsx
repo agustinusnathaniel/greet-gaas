@@ -10,7 +10,6 @@ import {
   Text,
   useMediaQuery,
 } from '@chakra-ui/react';
-import { APP_NAME } from 'lib/constants/app';
 import { useEffect, useState } from 'react';
 
 type AppsType = {
@@ -25,6 +24,8 @@ type AppMenuDrawerProps = {
   onClose: () => void;
 };
 
+/** This app's own entry in the projects list. */
+const APP_NAME = 'Greetings as a Service (GaaS)';
 const PROJECT_LIST_URL = process.env.NEXT_PUBLIC_PROJECTS_LIST_URL;
 
 const fetchApps = async (): Promise<Array<AppsType>> => {
@@ -78,7 +79,9 @@ const AppMenuDrawer = ({ open, onClose }: AppMenuDrawerProps) => {
           <Drawer.Content>
             <Drawer.Header>
               <Drawer.Title>
-                <Heading size="xs">More from sznm.dev</Heading>
+                <Heading as="span" display="block" size="xs">
+                  More from sznm.dev
+                </Heading>
               </Drawer.Title>
             </Drawer.Header>
 
