@@ -20,11 +20,11 @@ describe('creating a greeting', () => {
   });
 
   test('gives a link that opens what was typed', async ({
-    app,
     browser,
+    openCreate,
     screen,
   }) => {
-    await app.open('/create');
+    await openCreate();
     await screen.getByRole('combobox').tap();
     await screen.getByRole('option', 'Christmas').tap();
     await screen.getByPlaceholder(NAME).fill('Zoë');
@@ -68,7 +68,7 @@ describe('creating a greeting', () => {
         },
       });
     });
-    await app.open('/create');
+    await openCreate();
     await screen.getByRole('combobox').tap();
     await screen.getByRole('option', 'Christmas').tap();
     await screen.getByPlaceholder(NAME).fill('Ana');
@@ -89,8 +89,8 @@ describe('creating a greeting', () => {
       .toBe(true);
   });
 
-  test('asks for an occasion and a name', async ({ app, screen }) => {
-    await app.open('/create');
+  test('asks for an occasion and a name', async ({ openCreate, screen }) => {
+    await openCreate();
 
     await screen.getByRole('button', 'Generate!').tap();
 
@@ -98,8 +98,8 @@ describe('creating a greeting', () => {
     await expect(screen.getByText('Name must be filled')).toBeVisible();
   });
 
-  test('says when a name is too long', async ({ app, screen }) => {
-    await app.open('/create');
+  test('says when a name is too long', async ({ openCreate, screen }) => {
+    await openCreate();
 
     await screen.getByPlaceholder(NAME).fill('a'.repeat(101));
 
@@ -109,12 +109,12 @@ describe('creating a greeting', () => {
   });
 
   test('keeps what was typed when the request fails', async ({
-    app,
     browser,
+    openCreate,
     screen,
   }) => {
     await browser.route('**/api/encrypt', (route) => route.abort());
-    await app.open('/create');
+    await openCreate();
     await screen.getByRole('combobox').tap();
     await screen.getByRole('option', 'Christmas').tap();
     await screen.getByPlaceholder(NAME).fill('Ana');
