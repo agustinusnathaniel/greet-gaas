@@ -15,6 +15,8 @@ type Fixtures = {
   chooseOccasion: (label: string) => Promise<void>;
   /** Creates a greeting through the API and returns its link. */
   createLink: (greeting: GreetingInput) => Promise<string>;
+  /** Opens the create form and waits until it reacts to taps and typing. */
+  openCreate: () => Promise<void>;
 };
 
 /**
@@ -37,6 +39,22 @@ export const test = base.extend<Fixtures>({
       expect(response).toBeOK();
       const { token } = (await response.json()) as { token: string };
       return `/greetings?g=${token}`;
+    });
+  },
+  openCreate: async ({ app, browser }, provide) => {
+    await provide(async () => {
+      await app.open('/create');
+      // Nothing on screen shows when React takes over the server's HTML, and
+      // a tap or key press before that gets no reaction.
+      await expect
+        .poll(() =>
+          browser.evaluate(() =>
+            Object.keys(document.querySelector('form') ?? {}).some((key) =>
+              key.startsWith('__reactProps'),
+            ),
+          ),
+        )
+        .toBe(true);
     });
   },
 });

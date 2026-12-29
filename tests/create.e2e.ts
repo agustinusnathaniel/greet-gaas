@@ -20,7 +20,6 @@ describe('creating a greeting', () => {
   });
 
   test('gives a link that opens what was typed', async ({
-    app,
     browser,
     chooseOccasion,
     screen,
@@ -43,8 +42,8 @@ describe('creating a greeting', () => {
     await expect(screen.getByText('Bo')).toBeVisible();
   });
 
-  test('groups the occasions', async ({ app, screen }) => {
-    await app.open('/create');
+  test('groups the occasions', async ({ openCreate, screen }) => {
+    await openCreate();
 
     await screen.getByRole('combobox').tap();
 
@@ -152,8 +151,8 @@ describe('creating a greeting', () => {
     await expect(screen.getByText('Name must be filled')).toBeVisible();
   });
 
-  test('says when a name is too long', async ({ app, screen }) => {
-    await app.open('/create');
+  test('says when a name is too long', async ({ openCreate, screen }) => {
+    await openCreate();
 
     await screen.getByPlaceholder(NAME).fill('a'.repeat(101));
 
@@ -163,7 +162,6 @@ describe('creating a greeting', () => {
   });
 
   test('keeps what was typed when the request fails', async ({
-    app,
     browser,
     chooseOccasion,
     screen,
