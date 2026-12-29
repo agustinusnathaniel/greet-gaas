@@ -1,7 +1,7 @@
 import { createFormRequestScheme } from 'lib/pages/create/models';
 import { sealGreeting } from 'lib/utils/greetingToken';
 
-const MAX_BODY_LENGTH = 16_384;
+const MAX_BODY_BYTES = 16_384;
 
 const parseJson = (text: string): unknown => {
   try {
@@ -13,7 +13,7 @@ const parseJson = (text: string): unknown => {
 
 export const POST = async (request: Request) => {
   const body = await request.text();
-  if (body.length > MAX_BODY_LENGTH) {
+  if (Buffer.byteLength(body) > MAX_BODY_BYTES) {
     return Response.json({ error: 'Greeting is too large' }, { status: 413 });
   }
 
