@@ -22,14 +22,14 @@ export const getServerSideProps: GetServerSideProps<
     return { notFound: true };
   }
 
-  const token = getQueryText(query.g);
-  const greeting = token
-    ? openGreeting(token)
-    : {
-        name: readLegacyField(query.name),
-        message: readLegacyField(query.message),
-        from: readLegacyField(query.from),
-      };
+  const greeting =
+    query.g === undefined
+      ? {
+          name: readLegacyField(query.name),
+          message: readLegacyField(query.message),
+          from: readLegacyField(query.from),
+        }
+      : openGreeting(getQueryText(query.g) ?? '');
 
   if (!greeting) {
     return { notFound: true };
