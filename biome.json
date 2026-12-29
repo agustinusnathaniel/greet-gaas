@@ -56,6 +56,17 @@
       },
       "style": {
         "noDefaultExport": "off",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "@chakra-ui/react": {
+                "importNames": ["NativeSelect"],
+                "message": "Use Chakra's Select instead, see DESIGN.md."
+              }
+            }
+          }
+        },
         "useBlockStatements": "error",
         "useCollapsedElseIf": "error",
         "useDefaultSwitchClause": "error",
