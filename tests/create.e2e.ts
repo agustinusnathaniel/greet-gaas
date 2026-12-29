@@ -43,8 +43,8 @@ describe('creating a greeting', () => {
     await expect(screen.getByText('Bo')).toBeVisible();
   });
 
-  test('groups the occasions', async ({ app, screen }) => {
-    await app.open('/create');
+  test('groups the occasions', async ({ openCreate, screen }) => {
+    await openCreate();
 
     await screen.getByRole('combobox').tap();
 
@@ -56,7 +56,7 @@ describe('creating a greeting', () => {
     ).toHaveCount(11);
   });
 
-  test('copies the full link', async ({ app, browser, screen }) => {
+  test('copies the full link', async ({ browser, openCreate, screen }) => {
     // Headless browsers disagree on clipboard permission, so record the write.
     await browser.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', {
