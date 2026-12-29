@@ -26,7 +26,7 @@ describe('creating a greeting', () => {
   }) => {
     await openCreate();
     await screen.getByRole('combobox').tap();
-    await screen.getByRole('option', 'christmas').tap();
+    await screen.getByRole('option', 'Christmas').tap();
     await screen.getByPlaceholder(NAME).fill('Zoë');
     await screen.getByPlaceholder(MESSAGE).fill('Joy & luck 🎄 新年');
     await screen.getByPlaceholder(FROM).fill('Bo');
@@ -43,6 +43,19 @@ describe('creating a greeting', () => {
     await expect(screen.getByText('Bo')).toBeVisible();
   });
 
+  test('groups the occasions', async ({ openCreate, screen }) => {
+    await openCreate();
+
+    await screen.getByRole('combobox').tap();
+
+    await expect(
+      screen.getByRole('group', 'Worldwide').getByRole('option'),
+    ).toHaveCount(14);
+    await expect(
+      screen.getByRole('group', 'Indonesia').getByRole('option'),
+    ).toHaveCount(11);
+  });
+
   test('copies the full link', async ({ browser, openCreate, screen }) => {
     // Headless browsers disagree on clipboard permission, so record the write.
     await browser.addInitScript(() => {
@@ -57,7 +70,7 @@ describe('creating a greeting', () => {
     });
     await openCreate();
     await screen.getByRole('combobox').tap();
-    await screen.getByRole('option', 'christmas').tap();
+    await screen.getByRole('option', 'Christmas').tap();
     await screen.getByPlaceholder(NAME).fill('Ana');
     await screen.getByRole('button', 'Generate!').tap();
 
@@ -103,7 +116,7 @@ describe('creating a greeting', () => {
     await browser.route('**/api/encrypt', (route) => route.abort());
     await openCreate();
     await screen.getByRole('combobox').tap();
-    await screen.getByRole('option', 'christmas').tap();
+    await screen.getByRole('option', 'Christmas').tap();
     await screen.getByPlaceholder(NAME).fill('Ana');
 
     await screen.getByRole('button', 'Generate!').tap();

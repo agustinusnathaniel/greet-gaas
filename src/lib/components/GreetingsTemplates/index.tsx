@@ -21,6 +21,9 @@ const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
       <Heading fontFamily="heading" size="3xl">
         {selectedOccasionTemplate.title}
       </Heading>
+      {selectedOccasionTemplate.subTitle && (
+        <Text>{selectedOccasionTemplate.subTitle}</Text>
+      )}
 
       <Box
         animation="float 2s ease-in-out infinite alternate"
@@ -45,7 +48,9 @@ const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
             fontSize="xs"
             justifyContent="center"
           >
-            Illustration by {selectedOccasionTemplate.assetSource.name}
+            <span lang="en">
+              Illustration by {selectedOccasionTemplate.assetSource.name}
+            </span>
           </Link>
         ) : (
           <Text fontSize="xs">
@@ -63,11 +68,14 @@ const GreetingsTemplate = ({
   from,
   imageSrc,
 }: GreetingsTemplateProps) => {
+  const { language } = occasionTemplates[occasion];
+  const isIndonesian = language === 'id';
+
   return (
-    <Grid textAlign="center" gap={2}>
+    <Grid lang={language} textAlign="center" gap={2}>
       {name && (
         <Text fontSize="lg">
-          Hello{' '}
+          {isIndonesian ? 'Halo' : 'Hello'}{' '}
           <Text as="span" textTransform="capitalize">
             {name}
           </Text>
@@ -81,7 +89,7 @@ const GreetingsTemplate = ({
 
       {from && (
         <Box marginTop={4}>
-          <Text fontSize="xs">from:</Text>
+          <Text fontSize="xs">{isIndonesian ? 'dari:' : 'from:'}</Text>
           <Text>{from}</Text>
         </Box>
       )}

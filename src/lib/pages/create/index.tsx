@@ -15,10 +15,7 @@ import {
 } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { api } from 'lib/api/client';
-import {
-  occasions,
-  occasionsText,
-} from 'lib/components/GreetingsTemplates/types';
+import { occasionOptions } from 'lib/components/GreetingsTemplates/types';
 import ControlledInput from 'lib/components/shared/form/ControlledInput';
 import FormControlWrapper from 'lib/components/shared/form/FormControlWrapper';
 import ModalWrapper from 'lib/components/shared/ModalWrapper';
@@ -36,10 +33,8 @@ const initialValues: Partial<CreateFormType> = {
 };
 
 const occasionCollection = createListCollection({
-  items: occasions.map((value, index) => ({
-    label: occasionsText[index] ?? value,
-    value,
-  })),
+  items: occasionOptions,
+  groupBy: ({ group }) => group,
 });
 
 const Create = () => {
@@ -129,10 +124,7 @@ const Create = () => {
                 <Select.HiddenSelect />
                 <Select.Control>
                   <Select.Trigger borderRadius={24}>
-                    <Select.ValueText
-                      placeholder="what's the occasion?"
-                      style={{ textTransform: 'capitalize' }}
-                    />
+                    <Select.ValueText placeholder="what's the occasion?" />
                   </Select.Trigger>
                   <Select.IndicatorGroup>
                     <Select.Indicator />
@@ -140,15 +132,16 @@ const Create = () => {
                 </Select.Control>
                 <Select.Positioner>
                   <Select.Content>
-                    {occasionCollection.items.map((item) => (
-                      <Select.Item item={item} key={item.value}>
-                        <Select.ItemText
-                          style={{ textTransform: 'capitalize' }}
-                        >
-                          {item.label}
-                        </Select.ItemText>
-                        <Select.ItemIndicator />
-                      </Select.Item>
+                    {occasionCollection.group().map(([group, items]) => (
+                      <Select.ItemGroup key={group}>
+                        <Select.ItemGroupLabel>{group}</Select.ItemGroupLabel>
+                        {items.map((item) => (
+                          <Select.Item item={item} key={item.value}>
+                            <Select.ItemText>{item.label}</Select.ItemText>
+                            <Select.ItemIndicator />
+                          </Select.Item>
+                        ))}
+                      </Select.ItemGroup>
                     ))}
                   </Select.Content>
                 </Select.Positioner>
