@@ -1,4 +1,4 @@
-import UnencryptedGreetingPage from 'lib/pages/greetings/unencrypted';
+import GreetingsTemplate from 'lib/components/GreetingsTemplates';
 
-export { getServerSideProps } from 'lib/pages/greetings/unencrypted/loader';
-export default UnencryptedGreetingPage;
+export { getServerSideProps } from 'lib/pages/greetings/loader';
+export default GreetingsTemplate;
