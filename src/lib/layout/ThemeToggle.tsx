@@ -1,3 +1,5 @@
+'use client';
+
 import { Box, IconButton } from '@chakra-ui/react';
 import { useColorMode } from 'lib/components/ui/color-mode';
 import { RiMoonFill, RiSunLine } from 'react-icons/ri';

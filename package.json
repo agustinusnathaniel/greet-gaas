@@ -13,7 +13,6 @@
     "build": "next build",
     "turbo": "pnpm dlx turbo@2.11.17",
     "build:turbo": "pnpm turbo build",
-    "postbuild": "next-sitemap --config next-sitemap.config.js",
     "biome:check": "biome check --no-errors-on-unmatched --error-on-warnings",
     "biome:fix": "pnpm biome:check --write",
     "biome:ci": "biome ci",
@@ -30,6 +29,7 @@
   },
   "dependencies": {
     "@chakra-ui/react": "3.38.0",
+    "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@hookform/resolvers": "^7.0.37",
     "ky": "2.3.0",
@@ -49,7 +49,6 @@
     "@types/react": "^19.3.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
-    "next-sitemap": "^4.2.3",
     "typescript": "^7.1.2"
   }
 }

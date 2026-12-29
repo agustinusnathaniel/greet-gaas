@@ -1,3 +1,5 @@
+'use client';
+
 import { IconButton, useDisclosure } from '@chakra-ui/react';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';

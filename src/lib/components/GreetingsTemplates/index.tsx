@@ -1,5 +1,4 @@
 import { Box, Grid, Heading, Image, Link, Text } from '@chakra-ui/react';
-import Meta, { getOgImageUrl } from 'lib/layout/Meta';
 
 import { occasionTemplates } from './templates';
 import type { GreetingsTemplateProps } from './types';
@@ -64,46 +63,29 @@ const GreetingsTemplate = ({
   from,
   imageSrc,
 }: GreetingsTemplateProps) => {
-  const selectedOccasionTemplate = occasionTemplates[occasion];
-
-  const greetingTitle = name
-    ? `Hello ${name}, ${selectedOccasionTemplate.title}`
-    : selectedOccasionTemplate.title;
-  const description = name
-    ? `${selectedOccasionTemplate.title} greetings for ${name}`
-    : `${selectedOccasionTemplate.title} greetings`;
-
   return (
-    <>
-      <Meta
-        title={greetingTitle}
-        description={description}
-        ogImage={getOgImageUrl(greetingTitle, message ?? undefined)}
-        ogImageAlt={`${description} og-image`}
-      />
-      <Grid textAlign="center" gap={2}>
-        {name && (
-          <Text fontSize="lg">
-            Hello{' '}
-            <Text as="span" textTransform="capitalize">
-              {name}
-            </Text>
-            ,
+    <Grid textAlign="center" gap={2}>
+      {name && (
+        <Text fontSize="lg">
+          Hello{' '}
+          <Text as="span" textTransform="capitalize">
+            {name}
           </Text>
-        )}
+          ,
+        </Text>
+      )}
 
-        <OccasionWrapper occasion={occasion} imageSrc={imageSrc} />
+      <OccasionWrapper occasion={occasion} imageSrc={imageSrc} />
 
-        {message && <Text fontSize="sm">{message}</Text>}
+      {message && <Text fontSize="sm">{message}</Text>}
 
-        {from && (
-          <Box marginTop={4}>
-            <Text fontSize="xs">from:</Text>
-            <Text>{from}</Text>
-          </Box>
-        )}
-      </Grid>
-    </>
+      {from && (
+        <Box marginTop={4}>
+          <Text fontSize="xs">from:</Text>
+          <Text>{from}</Text>
+        </Box>
+      )}
+    </Grid>
   );
 };
 
