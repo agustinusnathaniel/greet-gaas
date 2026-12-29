@@ -4,8 +4,10 @@ import {
   randomBytes,
   scryptSync,
 } from 'node:crypto';
+import type { OccasionsKeyType } from 'lib/components/GreetingsTemplates/types';
 
 export type Greeting = {
+  occasion: OccasionsKeyType;
   name: string;
   message: string | null;
   from: string | null;

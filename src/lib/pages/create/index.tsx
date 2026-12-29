@@ -65,7 +65,7 @@ const Create = () => {
       const { token } = await api
         .post('/api/encrypt', { json: values })
         .json<{ token: string }>();
-      setGeneratedUrl(`/greetings/${values.occasion}?g=${token}`);
+      setGeneratedUrl(`/greetings?g=${token}`);
     } catch {
       toaster.create({
         description: 'Failed to generate greeting link. Please try again.',
