@@ -1,47 +1,41 @@
-import { occasionTemplates } from 'lib/components/GreetingsTemplates/templates';
-import type { OccasionsKeyType } from 'lib/components/GreetingsTemplates/types';
-import { decryptText } from 'lib/utils/decryptText';
+import { isOccasion } from 'lib/components/GreetingsTemplates/types';
+import { decryptLegacyText } from 'lib/utils/decryptLegacyText';
+import { getQueryText } from 'lib/utils/getQueryText';
 import { getTemplateImage } from 'lib/utils/getTemplateImage';
+import { openGreeting } from 'lib/utils/greetingToken';
 import type { GetServerSideProps } from 'next';
 
-import type {
-  EncryptedGreetingPageParams,
-  EncryptedGreetingPageProps,
-} from './types';
+import type { EncryptedGreetingPageProps } from './types';
+
+const readLegacyField = (value: string | Array<string> | undefined) => {
+  const text = getQueryText(value);
+  return text && decryptLegacyText(text);
+};
 
 export const getServerSideProps: GetServerSideProps<
-  EncryptedGreetingPageProps,
-  EncryptedGreetingPageParams
+  EncryptedGreetingPageProps
   // biome-ignore lint/suspicious/useAwait: gssp
-> = async (ctx) => {
-  const { query, params } = ctx;
+> = async ({ query, params }) => {
+  const occasion = params?.occasion;
 
-  const occasion = params.occasion as string;
-
-  const isValidOccassion = occasionTemplates
-    .map((template) => template.type as string)
-    .includes(occasion);
-
-  if (!isValidOccassion) {
-    return {
-      notFound: true,
-    };
+  if (!isOccasion(occasion)) {
+    return { notFound: true };
   }
 
-  const decryptedName = query.name ? decryptText(query.name as string) : null;
-  const decryptedMessage = query.message
-    ? decryptText(query.message as string)
-    : null;
-  const decryptedFrom = query.from ? decryptText(query.from as string) : null;
-  const imageSrc = getTemplateImage(occasion as OccasionsKeyType);
+  const token = getQueryText(query.g);
+  const greeting = token
+    ? openGreeting(token)
+    : {
+        name: readLegacyField(query.name),
+        message: readLegacyField(query.message),
+        from: readLegacyField(query.from),
+      };
+
+  if (!greeting) {
+    return { notFound: true };
+  }
 
   return {
-    props: {
-      name: decryptedName,
-      message: decryptedMessage,
-      from: decryptedFrom,
-      occasion: occasion as OccasionsKeyType,
-      imageSrc,
-    },
+    props: { ...greeting, occasion, imageSrc: getTemplateImage(occasion) },
   };
 };

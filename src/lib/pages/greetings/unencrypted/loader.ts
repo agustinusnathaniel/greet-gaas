@@ -1,41 +1,27 @@
-import { occasionTemplates } from 'lib/components/GreetingsTemplates/templates';
-import type { OccasionsKeyType } from 'lib/components/GreetingsTemplates/types';
+import { isOccasion } from 'lib/components/GreetingsTemplates/types';
+import { getQueryText } from 'lib/utils/getQueryText';
 import { getTemplateImage } from 'lib/utils/getTemplateImage';
 import type { GetServerSideProps } from 'next';
 
-import type {
-  UnencryptedGreetingPageParams,
-  UnencryptedGreetingPageProps,
-} from './types';
+import type { UnencryptedGreetingPageProps } from './types';
 
 export const getServerSideProps: GetServerSideProps<
-  UnencryptedGreetingPageProps,
-  UnencryptedGreetingPageParams
+  UnencryptedGreetingPageProps
   // biome-ignore lint/suspicious/useAwait: gssp
-> = async (ctx) => {
-  const { query, params } = ctx;
+> = async ({ query, params }) => {
+  const occasion = params?.occasion;
 
-  const occasion = params.occasion as string;
-
-  const isValidOccassion = occasionTemplates
-    .map((template) => template.type as string)
-    .includes(occasion);
-
-  if (!isValidOccassion) {
-    return {
-      notFound: true,
-    };
+  if (!isOccasion(occasion)) {
+    return { notFound: true };
   }
-
-  const imageSrc = getTemplateImage(occasion as OccasionsKeyType);
 
   return {
     props: {
-      name: query.name as string,
-      message: query.message as string,
-      from: query.from as string,
-      occasion: occasion as OccasionsKeyType,
-      imageSrc,
+      name: getQueryText(query.name),
+      message: getQueryText(query.message),
+      from: getQueryText(query.from),
+      occasion,
+      imageSrc: getTemplateImage(occasion),
     },
   };
 };

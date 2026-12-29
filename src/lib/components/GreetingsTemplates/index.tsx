@@ -1,9 +1,9 @@
 import { Box, Grid, Heading, Image, Link, Text } from '@chakra-ui/react';
 import MotionBox from 'lib/components/MotionBox';
-import Meta from 'lib/layout/Meta';
+import Meta, { getOgImageUrl } from 'lib/layout/Meta';
 
 import { occasionTemplates } from './templates';
-import type { GreetingsTemplateProps, OccasionTemplateType } from './types';
+import type { GreetingsTemplateProps } from './types';
 
 type OccasionWrapperProps = Pick<
   GreetingsTemplateProps,
@@ -16,9 +16,7 @@ const imageSize = {
 };
 
 const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
-  const selectedOccasionTemplate: OccasionTemplateType = occasionTemplates.find(
-    ({ type }) => type === occasion,
-  );
+  const selectedOccasionTemplate = occasionTemplates[occasion];
 
   return (
     <Grid gap={4} marginX={[0, 16, 32]} marginBottom={8}>
@@ -33,7 +31,7 @@ const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
         justifyContent="center"
       >
         <Image
-          src={imageSrc ?? selectedOccasionTemplate.imageSrc[0]}
+          src={imageSrc}
           width={imageSize}
           height={imageSize}
           alt="illustration"
@@ -49,7 +47,7 @@ const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
             fontSize="xs"
             justifyContent="center"
           >
-            Illlustration by {selectedOccasionTemplate.assetSource.name}
+            Illustration by {selectedOccasionTemplate.assetSource.name}
           </Link>
         ) : (
           <Text fontSize="xs">
@@ -67,20 +65,22 @@ const GreetingsTemplate = ({
   from,
   imageSrc,
 }: GreetingsTemplateProps) => {
-  const selectedOccasionTemplate: OccasionTemplateType = occasionTemplates.find(
-    ({ type }) => type === occasion,
-  );
+  const selectedOccasionTemplate = occasionTemplates[occasion];
 
-  const description =
-    message ?? 'Greetings%20as%20a%20Service%20|%20https://gaas.sznm.dev';
+  const greetingTitle = name
+    ? `Hello ${name}, ${selectedOccasionTemplate.title}`
+    : selectedOccasionTemplate.title;
+  const description = name
+    ? `${selectedOccasionTemplate.title} greetings for ${name}`
+    : `${selectedOccasionTemplate.title} greetings`;
 
   return (
     <>
       <Meta
-        title={`Hello ${name}, ${selectedOccasionTemplate.title}`}
-        description={`${selectedOccasionTemplate.title} greetings for ${name}`}
-        ogImage={`https://og.sznm.dev/api/generate?heading=Hello%20${name},%20${selectedOccasionTemplate.title}&text=${description}&template=color&center=true`}
-        ogImageAlt={`${selectedOccasionTemplate.title} greetings for ${name} og-image`}
+        title={greetingTitle}
+        description={description}
+        ogImage={getOgImageUrl(greetingTitle, message ?? undefined)}
+        ogImageAlt={`${description} og-image`}
       />
       <Grid textAlign="center" gap={2}>
         {name && (

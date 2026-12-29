@@ -7,6 +7,7 @@ import {
   Text,
 } from '@chakra-ui/react';
 import { useColorMode } from 'lib/components/ui/color-mode';
+import Meta from 'lib/layout/Meta';
 import Link from 'next/link';
 
 const Page404 = () => {
@@ -14,6 +15,7 @@ const Page404 = () => {
 
   return (
     <>
+      <Meta title="Page not Found" />
       <Box width={['100%', '70%', '60%', '60%']} margin="0 auto">
         <Image src="/404 Error-pana.svg" alt="404-image" />
       </Box>
