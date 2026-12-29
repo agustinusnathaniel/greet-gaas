@@ -6,7 +6,29 @@ describe('opening a greeting', () => {
   test.each([
     { occasion: 'new-year', title: 'Happy New Year!' },
     { occasion: 'chinese-new-year', title: 'Happy Chinese New Year!' },
+    { occasion: 'valentines-day', title: "Happy Valentine's Day!" },
+    { occasion: 'ramadan', title: 'Ramadan Kareem!' },
+    { occasion: 'eid-al-fitr', title: 'Eid Mubarak!' },
+    { occasion: 'easter', title: 'Happy Easter!' },
+    { occasion: 'mothers-day', title: "Happy Mother's Day!" },
+    { occasion: 'eid-al-adha', title: 'Eid al-Adha Mubarak!' },
+    { occasion: 'islamic-new-year', title: 'Happy Islamic New Year!' },
+    { occasion: 'fathers-day', title: "Happy Father's Day!" },
+    { occasion: 'halloween', title: 'Happy Halloween!' },
+    { occasion: 'diwali', title: 'Happy Diwali!' },
+    { occasion: 'thanksgiving', title: 'Happy Thanksgiving!' },
     { occasion: 'christmas', title: 'Merry Christmas!' },
+    { occasion: 'tahun-baru', title: 'Selamat Tahun Baru!' },
+    { occasion: 'imlek', title: 'Selamat Tahun Baru Imlek!' },
+    { occasion: 'puasa-ramadan', title: 'Selamat Menunaikan Ibadah Puasa!' },
+    { occasion: 'nyepi', title: 'Selamat Hari Raya Nyepi!' },
+    { occasion: 'idul-fitri', title: 'Selamat Idul Fitri!' },
+    { occasion: 'paskah', title: 'Selamat Paskah!' },
+    { occasion: 'waisak', title: 'Selamat Hari Raya Waisak!' },
+    { occasion: 'idul-adha', title: 'Selamat Idul Adha!' },
+    { occasion: 'tahun-baru-islam', title: 'Selamat Tahun Baru Islam!' },
+    { occasion: 'kemerdekaan', title: 'Dirgahayu Republik Indonesia!' },
+    { occasion: 'natal', title: 'Selamat Natal!' },
   ])(
     'shows $title with an illustration',
     async ({ occasion, title }, { app, browser, createLink, screen }) => {
@@ -23,6 +45,20 @@ describe('opening a greeting', () => {
         .toBe(true);
     },
   );
+
+  test('is all in Indonesian for an Indonesian occasion', async ({
+    app,
+    createLink,
+    screen,
+  }) => {
+    await app.open(
+      await createLink({ occasion: 'idul-fitri', name: 'Ana', from: 'Bo' }),
+    );
+
+    await expect(screen.getByRole('main')).toHaveText(
+      'Halo Ana, Selamat Idul Fitri! Mohon maaf lahir dan batin Illustration by Freepik Storyset dari: Bo',
+    );
+  });
 
   test('shows typed markup as plain text', async ({
     app,

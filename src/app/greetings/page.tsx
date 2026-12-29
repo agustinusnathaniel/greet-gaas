@@ -15,9 +15,12 @@ export const generateMetadata = async ({
   searchParams,
 }: GreetingsPageProps) => {
   const { occasion, name, message } = await readGreeting(searchParams);
-  const occasionTitle = occasionTemplates[occasion].title;
-  const title = `Hello ${name}, ${occasionTitle}`;
-  const description = `${occasionTitle} greetings for ${name}`;
+  const { title: occasionTitle, language } = occasionTemplates[occasion];
+  const isIndonesian = language === 'id';
+  const title = `${isIndonesian ? 'Halo' : 'Hello'} ${name}, ${occasionTitle}`;
+  const description = isIndonesian
+    ? `${occasionTitle} Ucapan untuk ${name}`
+    : `${occasionTitle} greetings for ${name}`;
 
   return createMetadata({
     title,
