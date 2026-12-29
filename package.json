@@ -6,12 +6,12 @@
   "engines": {
     "node": "^24.11.x"
   },
-  "packageManager": "pnpm@12.4.2",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "next dev",
     "build": "next build",
-    "turbo": "pnpm dlx turbo@2.6.3",
+    "turbo": "pnpm dlx turbo@2.11.17",
     "build:turbo": "pnpm turbo build",
     "postbuild": "next-sitemap --config next-sitemap.config.js",
     "biome:check": "biome check --no-errors-on-unmatched --error-on-warnings",
@@ -20,40 +20,39 @@
     "type:check": "tsc --noEmit",
     "check:turbo": "pnpm turbo run biome:check type:check",
     "start": "next start",
-    "format": "prettier --write src",
+    "format": "biome format --write",
     "up-interactive": "pnpm up -i",
     "up-latest": "pnpm up-interactive -L",
-    "release": "standard-version",
+    "release": "pnpm dlx commit-and-tag-version@13.6.3",
     "push-release": "git push --follow-tags origin main",
-    "prepare": "husky install"
+    "prepare": "husky"
   },
   "dependencies": {
-    "@chakra-ui/react": "3.37.0",
+    "@chakra-ui/react": "3.38.0",
     "@emotion/react": "^11.14.0",
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.37",
     "@types/crypto-js": "^4.2.2",
     "crypto-js": "^4.2.0",
-    "ky": "2.1.0",
-    "motion": "13.3.0",
-    "next": "^16.3.5",
+    "ky": "2.3.0",
+    "motion": "15.0.3",
+    "next": "^16.5.3",
     "next-themes": "0.4.6",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "react-hook-form": "^7.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "react-icons": "^5.7.0",
-    "react-wrap-balancer": "^1.1.0",
-    "zod": "^4.6.5"
+    "react-wrap-balancer": "^1.1.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.13",
-    "@commitlint/cli": "^21.2.2",
-    "@commitlint/config-conventional": "^21.2.2",
-    "@types/node": "^26.6.1",
-    "@types/react": "^19.3.0",
+    "@biomejs/biome": "2.6.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "husky": "^9.1.7",
-    "lint-staged": "^17.5.1",
+    "lint-staged": "^17.7.1",
     "next-sitemap": "^4.2.3",
-    "standard-version": "^9.5.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
