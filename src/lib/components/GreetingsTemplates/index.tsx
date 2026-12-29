@@ -1,5 +1,4 @@
 import { Box, Grid, Heading, Image, Link, Text } from '@chakra-ui/react';
-import MotionBox from 'lib/components/MotionBox';
 import Meta, { getOgImageUrl } from 'lib/layout/Meta';
 
 import { occasionTemplates } from './templates';
@@ -24,9 +23,9 @@ const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
         {selectedOccasionTemplate.title}
       </Heading>
 
-      <MotionBox
-        animate={{ y: 20 }}
-        transition={{ repeat: Infinity, duration: 2, repeatType: 'reverse' }}
+      <Box
+        animation="float 2s ease-in-out infinite alternate"
+        _motionReduce={{ animation: 'none' }}
         display="flex"
         justifyContent="center"
       >
@@ -36,7 +35,7 @@ const OccasionWrapper = ({ occasion, imageSrc }: OccasionWrapperProps) => {
           height={imageSize}
           alt="illustration"
         />
-      </MotionBox>
+      </Box>
 
       {selectedOccasionTemplate.assetSource &&
         (selectedOccasionTemplate.assetSource.url ? (

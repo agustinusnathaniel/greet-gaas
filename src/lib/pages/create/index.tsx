@@ -20,7 +20,7 @@ import {
 import ControlledInput from 'lib/components/shared/form/ControlledInput';
 import FormControlWrapper from 'lib/components/shared/form/FormControlWrapper';
 import ModalWrapper from 'lib/components/shared/ModalWrapper';
-import { toaster } from 'lib/components/ui/toaster';
+import { Toaster, toaster } from 'lib/components/ui/toaster';
 import Meta from 'lib/layout/Meta';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -228,6 +228,7 @@ const Create = () => {
             </Button>
           }
         />
+        <Toaster />
       </form>
     </Grid>
   );

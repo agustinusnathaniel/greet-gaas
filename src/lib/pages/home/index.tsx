@@ -7,7 +7,6 @@ import {
 } from '@chakra-ui/react';
 import Meta from 'lib/layout/Meta';
 import Link from 'next/link';
-import Balancer from 'react-wrap-balancer';
 
 const Home = () => {
   return (
@@ -41,8 +40,9 @@ const Home = () => {
           size="4xl"
           fontWeight="extrabold"
           textAlign={{ base: 'center', md: 'start' }}
+          textWrap="balance"
         >
-          <Balancer>Create Greetings for your Folks!</Balancer>
+          Create Greetings for your Folks!
         </Heading>
       </Grid>
 

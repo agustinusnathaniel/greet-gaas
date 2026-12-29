@@ -12,8 +12,8 @@ const projectsListOrigin = projectsListUrl
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data: https:",
   `connect-src 'self' ${projectsListOrigin}${isDev ? ' ws:' : ''}`.trim(),
   "object-src 'none'",
@@ -36,6 +36,15 @@ const nextConfig: NextConfig = {
         {
           key: 'Permissions-Policy',
           value: 'camera=(), microphone=(), geolocation=()',
+        },
+      ],
+    },
+    {
+      source: '/:path*.svg',
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'public, max-age=86400, stale-while-revalidate=2592000',
         },
       ],
     },
