@@ -1,5 +1,7 @@
 # greeting - GaaS
+
 Greeting as a Service
+
 ## Getting Started
 
 First, run the development server:
