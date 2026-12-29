@@ -62,6 +62,8 @@ const AppMenuDrawer = ({ open, onClose }: AppMenuDrawerProps) => {
       });
   }, []);
 
+  const otherApps = apps.filter((app) => app.name !== APP_NAME);
+
   return (
     <Drawer.Root
       placement={isBiggerThanMobile ? 'end' : 'top'}
@@ -90,40 +92,44 @@ const AppMenuDrawer = ({ open, onClose }: AppMenuDrawerProps) => {
               {status === 'error' && (
                 <Text fontSize="sm">Could not load the list right now.</Text>
               )}
-              {apps
-                .filter((app) => app.name !== APP_NAME)
-                .map(({ name, icon, url, description }) => (
-                  <Link
-                    key={name}
-                    href={url}
-                    _hover={{ textDecoration: 'none' }}
+              {status === 'ready' && otherApps.length === 0 && (
+                <Text fontSize="sm">No other apps yet.</Text>
+              )}
+              {otherApps.map(({ name, icon, url, description }) => (
+                <Link key={name} href={url} _hover={{ textDecoration: 'none' }}>
+                  <Flex
+                    marginY={4}
+                    alignItems="center"
+                    gap={4}
+                    padding={2}
+                    borderRadius={12}
+                    _hover={{
+                      backgroundColor: {
+                        _light: 'gray.200',
+                        _dark: 'gray.600',
+                      },
+                    }}
                   >
-                    <Flex
-                      marginY={4}
-                      alignItems="center"
-                      padding={2}
-                      borderRadius={12}
-                      _hover={{
-                        backgroundColor: {
-                          _light: 'gray.200',
-                          _dark: 'gray.600',
-                        },
-                      }}
-                    >
-                      <Box width={12} flexShrink={0}>
-                        {icon && <Image src={icon} width={12} alt="" />}
-                      </Box>
-                      <Box marginLeft={4}>
-                        <Heading size="sm" fontFamily="body">
-                          {name}
-                        </Heading>
-                        {description && (
-                          <Text fontSize="xs">{description}</Text>
-                        )}
-                      </Box>
-                    </Flex>
-                  </Link>
-                ))}
+                    {icon && (
+                      <Image src={icon} width={12} flexShrink={0} alt="" />
+                    )}
+                    <Box minWidth={0}>
+                      <Heading
+                        size="sm"
+                        fontFamily="body"
+                        overflowWrap="anywhere"
+                      >
+                        {name}
+                      </Heading>
+                      {description && (
+                        <Text fontSize="xs" overflowWrap="anywhere">
+                          {description}
+                        </Text>
+                      )}
+                    </Box>
+                  </Flex>
+                </Link>
+              ))}
             </Drawer.Body>
           </Drawer.Content>
         </Drawer.Positioner>

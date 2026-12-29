@@ -87,7 +87,7 @@ const GreetingsTemplate = ({
       {name && (
         <Text fontSize="lg">
           {isIndonesian ? 'Halo' : 'Hello'}{' '}
-          <Text as="span" textTransform="capitalize" overflowWrap="anywhere">
+          <Text as="span" overflowWrap="anywhere">
             {name}
           </Text>
           ,
@@ -97,7 +97,7 @@ const GreetingsTemplate = ({
       <OccasionWrapper occasion={occasion} imageSrc={imageSrc} />
 
       {message && (
-        <Text fontSize="sm" overflowWrap="anywhere">
+        <Text fontSize="sm" whiteSpace="pre-line" overflowWrap="anywhere">
           {message}
         </Text>
       )}

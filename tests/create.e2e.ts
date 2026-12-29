@@ -28,7 +28,9 @@ describe('creating a greeting', () => {
     await openCreate();
     await chooseOccasion('Christmas');
     await screen.getByPlaceholder(NAME).fill('Zoë');
-    await screen.getByPlaceholder(MESSAGE).fill('Joy & luck 🎄 新年');
+    await screen
+      .getByPlaceholder(MESSAGE)
+      .fill('Joy & luck 🎄 新年\nSee you soon');
     await screen.getByPlaceholder(FROM).fill('Bo');
     await screen.getByRole('button', 'Generate!').tap();
 
@@ -39,7 +41,9 @@ describe('creating a greeting', () => {
     await expect(browser).toHaveURL(GREETING_URL);
     await expect(screen.getByRole('main')).toContainText('Hello Zoë,');
     await expect(screen.getByRole('heading', 'Merry Christmas!')).toBeVisible();
-    await expect(screen.getByText('Joy & luck 🎄 新年')).toBeVisible();
+    await expect(
+      screen.getByText('Joy & luck 🎄 新年 See you soon'),
+    ).toBeVisible();
     await expect(screen.getByText('Bo')).toBeVisible();
   });
 
